@@ -1,0 +1,212 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#f9f4e7;--dawn:#ffce76;--deep:#0b1b23;--frame:min(95vw,calc(177.77778dvh - 448px),2290px)}
+body{margin:0;background:#091820;color:var(--ink);min-height:100vh;display:flex;align-items:center;flex-direction:column;justify-content:space-evenly}
+[hidden]{display:none!important}
+header,main,footer{width:var(--frame)}
+header,nav,.brand,.row,.links,.detail,#turn,#reel{display:flex;align-items:center}
+header,.detail{justify-content:space-between;gap:20px}
+header{height:78px;position:relative}
+.brand{gap:11px}
+.brand>svg{width:44px;height:44px}
+h1,h2,p,figure{margin:0}
+h1{font-size:20px;font-weight:650;line-height:1.38;letter-spacing:.083em}
+h1 small{font-size:9px;display:block;letter-spacing:.236em;color:#86c3c2}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:7px;color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;padding:8px 15px;border:0;border-radius:9px;white-space:nowrap}
+button:focus-visible,a:focus-visible,#view:focus-within{outline:2px solid var(--dawn);outline-offset:3px}
+button:hover,a:hover{background:#ffffff10}
+button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.square{background:#ffffff0d;border:1px solid #ffffff22;width:39px;height:39px;border-radius:50%;padding:0}
+.square:hover{background:#294046}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:4px;padding:4px;background:#102a33;border:1px solid #20404b;border-radius:14px}
+nav button{font-size:14px;color:#a8c5cf;padding:7px 19px;letter-spacing:.04em}
+nav button[aria-pressed=true]{color:#0c242e;background:#f3eeDE;font-weight:600}
+#screen{margin:auto;position:relative}
+figure{width:100%;position:relative;overflow:hidden;background:#020f15;aspect-ratio:16/9;border-radius:14px;isolation:isolate;--cut:50%}
+figure img,video,#slider{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+figure img{pointer-events:none;user-select:none}
+body[data-mode=gallery] figure{cursor:zoom-in}
+body:not([data-mode=compare]) .comparison{display:none}
+body[data-mode=compare] #offline{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{position:absolute;left:var(--cut);top:0;bottom:0;background:#fff;width:2px;box-shadow:0 0 6px #09182077;pointer-events:none}
+#split span{width:43px;height:43px;display:grid;place-items:center;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);color:#142f38;box-shadow:0 5px 15px #030c164a;font-size:24px;line-height:1}
+#slider{margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+.comparison.left,.comparison.right{color:#fff;background:#061d29c9;font-size:12px;font-weight:600;padding:6px 12px;position:absolute;bottom:13px;border:1px solid #ffffff40;letter-spacing:.08em;border-radius:6px;pointer-events:none}
+.comparison.left{left:13px}.comparison.right{right:13px}
+.detail{min-height:88px}
+.row{gap:14px}
+#number{font:600 13px/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.04em;color:var(--dawn)}
+h2{font-size:21px;letter-spacing:.046em;font-weight:560}
+#caption{font-size:14px;line-height:1.6;color:#aac1c6;margin-top:3px}
+.links,#turn{gap:9px}
+.links a{font-size:13px;background:#102932;padding:9px 14px;color:#c9ddde}
+.links a:hover{background:#19404a}
+.links #full{color:var(--dawn)}
+#turn{margin-left:8px}
+#reel{overflow-x:auto;scrollbar-width:none;gap:8px;flex-wrap:nowrap;scroll-padding-inline:16px;overscroll-behavior-inline:contain;padding:3px}
+#reel::-webkit-scrollbar{display:none}
+#reel button{width:111px;aspect-ratio:16/9;padding:0;border:2px solid transparent;outline-offset:0;border-radius:8px;overflow:hidden;opacity:.66;flex:none;transition:opacity .18s;position:relative}
+#reel button[aria-pressed=true]{opacity:1;border-color:var(--dawn)}
+#reel button:hover{opacity:1}
+#reel img{width:100%;height:100%;object-fit:cover}
+#reel span{color:#fff;padding:13px 5px 3px;text-shadow:0 1px 3px black;position:absolute;bottom:0;left:0;right:0;font-size:11px;background:linear-gradient(transparent,#000a);letter-spacing:.03em;text-align:left}
+footer{padding:0 0 15px}
+body.wide{overflow:hidden}
+body.wide #screen{position:fixed;inset:0;z-index:10;background:#030f16;display:grid;place-items:center}
+body.wide #view{width:min(100vw,177.77778dvh);border-radius:0}
+body.wide[data-mode=gallery] figure{cursor:zoom-out}
+#shrink{position:absolute;top:19px;right:20px;background:#0a202ede;color:var(--ink);z-index:12}
+body[data-mode=movie] #reel{display:none}
+@media(max-height:680px),(max-width:820px){
+:root{--frame:min(95vw,max(720px,calc(177.77778dvh - 360px)))}
+header{height:64px}
+#reel button{width:89px}
+#caption{font-size:13px}.detail{min-height:76px}.brand>svg{width:34px;height:34px}nav button{padding:6px 12px}
+}
+@media(max-width:700px){
+:root{--frame:calc(100vw - 26px)}
+body{justify-content:flex-start}
+header{height:68px;gap:8px}
+h1{font-size:16px}h1 small{font-size:7px}.brand{gap:6px}.brand>svg{width:31px;height:31px}
+nav{position:static;transform:none;gap:0;margin-left:auto;padding:3px;border-radius:10px}
+nav button{font-size:12px;padding:6px 8px;border-radius:7px}
+.square{width:33px;height:33px}button svg{width:17px;height:17px}
+figure{border-radius:9px}.detail{display:block;padding:15px 1px}.links{margin-top:16px}#turn{margin-left:auto}
+#number{font-size:11px}h2{font-size:18px}
+#caption{min-height:40px}
+#split span{width:32px;height:32px;font-size:20px}.comparison.left,.comparison.right{padding:4px 8px;bottom:7px;font-size:10px}
+.comparison.left{left:7px}.comparison.right{right:7px}
+#reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0}
+#reel button{width:100%;outline-offset:-3px}
+}
+@media(max-width:385px){.brand>svg{display:none}nav button{font-size:11px;padding:6px 6px}.links a{font-size:12px;padding:8px 11px}}
+/* Film controls stay outside the image and never obscure the subtitles. */
+#editions{display:inline-flex;gap:3px;background:#102932;border:1px solid #254550;padding:3px;border-radius:11px}
+#editions button,#subs{padding:6px 11px;font-size:13px;color:#cae0e0;border-radius:8px}
+#editions button[aria-pressed=true]{background:#f3eede;color:#122b32;font-weight:620}
+#subs{padding:8px;background:#102932}
+#subs[aria-pressed=true]{color:var(--dawn);box-shadow:inset 0 0 0 1px #ffd57775}
+video{background:#03070b}
+video::cue{font:500 90%/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#03121abb;color:#fff7e5}
+@media (min-width:851px) and (min-height:681px){
+body[data-mode=movie]{--frame:min(95vw,calc(177.77778dvh - 343px),2290px)}
+}
+@media(max-width:850px){
+body[data-mode=movie] .detail{display:block;padding:15px 0}
+body[data-mode=movie] .links{margin-top:12px}
+body[data-mode=movie] #caption{min-height:0}
+body[data-mode=movie] #full{margin-left:auto}
+}
+@media(max-width:432px){
+#editions button{font-size:12px;padding:6px 9px}
+body[data-mode=movie] .links{gap:6px;flex-wrap:wrap}
+body[data-mode=movie] #full{font-size:12px;padding:8px}
+}
+@media(max-width:364px){
+#editions button{padding:6px 6px}
+body[data-mode=movie] #full{font-size:11px;padding:8px 6px}
+}
+
+
+/* Six frames from the film double as chapter stops. */
+#vision{color:#f8d183;background:#1b3036}
+#vision:hover{background:#294750}
+#chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:center;padding:2px 0}
+#chapters button{border-radius:9px;position:relative;display:block;text-align:left;height:clamp(75px,9.1dvh,119px);padding:0;border:1px solid #ffffff14;overflow:hidden;background:#061117;isolation:isolate}
+#chapters button[aria-current=step]{border-color:var(--dawn)}
+#chapters img,#chapters button:after{width:100%;height:100%;position:absolute;inset:0;z-index:-2}
+#chapters img{object-fit:cover;opacity:.74}
+#chapters button:after{content:'';background:linear-gradient(0deg,#031118ed 0%,#0311186e 37%,transparent 78%);z-index:-1}
+#chapters button:hover img,#chapters button[aria-current=step] img{opacity:1}
+#chapters span,#chapters small{position:absolute;text-shadow:0 1px 3px #000}
+#chapters span{font-size:14px;font-weight:570;letter-spacing:.038em;left:11px;bottom:7px}
+#chapters small{font:600 10px/1.1 ui-monospace,monospace;right:8px;top:7px;border-radius:4px;padding:3px 5px;background:#06151e9e}
+#chapters button[aria-current=step] small{color:#09222a;background:#ffdb8f;text-shadow:none}
+html[lang=en] h1{letter-spacing:.01em}
+html[lang=en] h1 small{letter-spacing:.13em}
+body[data-mode=movie] .links{gap:7px}
+@media(min-width:851px) and (min-height:681px){
+  body[data-mode=movie]{--frame:min(95vw,calc(177.77778dvh - 352px - 16.16dvh),2290px)}
+}
+@media(min-width:701px) and (max-height:720px){
+  body[data-mode=movie] .detail{display:flex;min-height:70px;gap:8px}
+  body[data-mode=movie] .links{margin-top:0}
+  body[data-mode=movie] #number{font-size:11px}
+  body[data-mode=movie] h2{font-size:16px}
+  #editions button{font-size:12px;padding:6px 8px}
+  body[data-mode=movie] .links a{padding:8px 10px}
+  #chapters span{font-size:12px;left:8px}
+}
+@media(max-width:700px) {
+  #chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #chapters button{height:clamp(72px,22vw,107px)}
+  #chapters span{font-size:12px;left:8px;bottom:5px}
+  #chapters small{font-size:9px;top:5px;right:5px}
+  body[data-mode=movie] .links{gap:7px;flex-wrap:wrap}
+  body[data-mode=movie] #full{margin-left:0}
+  body[data-mode=movie] #vision{margin-left:auto}
+  body[data-mode=movie] #vision[hidden]+#full{margin-left:auto}
+  body[data-mode=movie] h1 small{font-size:7px}
+}
+@media(max-width:470px){
+  body[data-mode=movie] .links{gap:5px}
+  body[data-mode=movie] .links a{font-size:12px;padding:7px 8px}
+  body[data-mode=movie] #editions button{padding:5px 6px}
+  #subs{padding:6px}
+  html[lang=en] #chapters span{font-size:11px;letter-spacing:0}
+}
+@media(max-width:373px) {
+  body[data-mode=movie] .links a,body[data-mode=movie] .links #full{font-size:11px;padding:6px 4px}
+  body[data-mode=movie] #editions button{font-size:11px;padding:6px 4px}
+  body[data-mode=movie] #chapters span{font-size:10px;left:5px}
+  html[lang=en] #chapters span{font-size:10px}
+  body[data-mode=movie] header{gap:3px}
+}
+
+@media(max-width:566px){
+  body[data-mode=movie] .links:has(#vision:not([hidden])){display:grid;grid-template-columns:1fr 1fr auto;gap:7px}
+  body[data-mode=movie] .links:has(#vision:not([hidden])) #editions{grid-column:1/3}
+  body[data-mode=movie] #editions button{flex:1 1 auto;font-size:12px;padding:6px 7px}
+  body[data-mode=movie] .links:has(#vision:not([hidden])) #vision{grid-column:1/2;margin-left:0;font-size:12px}
+  body[data-mode=movie] .links:has(#vision:not([hidden])) #full{grid-column:2/4;font-size:12px}
+}
+
+/* The matching portrait print opens without disturbing film playback. */
+.copy:has(#print:not([hidden])){position:relative;padding-left:52px;min-height:57px;display:flex;flex-direction:column;justify-content:center}
+#print{position:absolute;left:0;top:50%;transform:translateY(-50%);padding:0;border-radius:3px;overflow:hidden;box-shadow:0 1px 9px #0006}
+#print img{width:38px;height:57px}
+#print:is(:hover,:focus-visible){box-shadow:0 0 0 1px #f2c375}
+@media(min-width:701px) and (max-height:760px),(min-width:851px) and (max-width:981px){
+  .copy:has(#print:not([hidden])){padding-left:39px;min-height:46px}
+  #print img{width:30px;height:45px}
+  body[data-mode=movie] #caption{font-size:12px;line-height:1.38}
+  body[data-mode=movie] .row{gap:8px}
+  body[data-mode=movie] h2{letter-spacing:0}
+}
+@media(max-width:422px){
+  .copy:has(#print:not([hidden])){padding-left:45px;min-height:51px}
+  #print img{width:34px;height:51px}
+  body[data-mode=movie] .row{gap:9px}
+  html[lang=en] #caption{font-size:12px}
+  html[lang=en] h2{letter-spacing:.01em}
+}
+/* Keep playback and the separate 4K photograph as distinct controls. */
+#chapters>div{position:relative;min-width:0}
+#chapters button{width:100%}
+#chapters .still{display:grid;place-items:center;position:absolute;left:7px;top:6px;background:#06151eac;color:#fcf5de;width:28px;height:26px;border-radius:6px;padding:0;transition:opacity .14s}
+.still svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;width:16px;height:16px}
+#chapters .still:focus-visible,#chapters .still:hover{background:#ffdb8f;color:#09222a}
+html[lang=en] #reel span{font-size:10px;letter-spacing:0}
+html[lang=en] #reel button{min-width:0}
+@media(hover:hover){#chapters>div:not(:hover):not(:focus-within) .still{opacity:0}}
+@media(max-width:580px){#chapters .still{width:25px;height:25px;left:4px;top:4px}.still svg{width:14px;height:14px}}
+@media(max-width:410px){html[lang=en] #reel span{font-size:9px}html[lang=en] .links #liveLink,html[lang=en] .links #full{padding-inline:8px}}
+
+@media(max-width:410px){html[lang=en] h1 small{font-size:6.3px;letter-spacing:.068em;white-space:nowrap}}
+@media(max-width:350px){html[lang=en] nav button{padding-inline:5px;letter-spacing:0}}
+
+/* The short edition has one chapter per camera. */
+html[data-teaser] #chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-teaser] #chapters img{object-position:50% 52%}
+html[data-teaser] #chapters>div:nth-child(2) img{object-position:50% 81%}
+html[data-teaser] #chapters>div:nth-child(3) img{object-position:50% 13%}
+@media(max-width:490px){html[data-teaser][lang=en] body[data-mode=movie] #caption{letter-spacing:0;font-size:11.5px}}

@@ -1,0 +1,1 @@
+{"name":"orca-town","type":"module","private":true,"scripts":{"test":"node tests/ground.mjs && node tests/graphics.mjs && node tests/interiors.mjs"}}

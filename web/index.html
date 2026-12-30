@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hans" data-service="demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海滨小镇 · Orca Town</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./walk.css">
+  <link rel="stylesheet" href="./visits.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="badge" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" rx="15" fill="#103d4d"/><g fill="#ff8b86"><circle cx="24" cy="20" r="10.5"/><path d="M16 23Q10 30 7 23M18 26Q14 36 10 31M21 27Q19 39 15 35M32 23Q38 30 41 23M30 26Q34 36 38 31M27 27Q29 39 33 35" fill="none" stroke="#ff8b86" stroke-width="3.8" stroke-linecap="round"/></g><g fill="#103d4d"><circle cx="20" cy="20" r="1.8"/><circle cx="28" cy="20" r="1.8"/><path d="M22 24q2 2 4 0" fill="none" stroke="#103d4d" stroke-linecap="round" stroke-width="1.6"/></g></symbol>
+  <symbol id="foot" viewBox="0 0 24 24"><path d="M5 14c-2-4-1-9 1.4-9S10 8 10 10l-.7 4zM5.5 17h4v2a2 2 0 0 1-4 0zM19 11c2-4 1-9-1.4-9S14 5 14 7l.7 4zM18.5 14h-4v2a2 2 0 0 0 4 0z"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 17V3m-6 6 6-6 6 6M5 21h14"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M3 5v6h6m-5 0a8 8 0 1 1 3 7"/></symbol>
+  <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 9h16l-8-6zM6 12v6m4-6v6m4-6v6m4-6v6M3 21h18"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0M12 15v5"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M3 17H2V6h12v11H9m5 0h1m6 0h1v-6l-4-4h-4M14 12h7M5 9l3 2 3-2"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6 6 6-6-6-6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M8 4 2 6v15l6-2 8 2 6-2V4l-6 2zM8 4v15m8-13v15"/></symbol>
+  <symbol id="flare" viewBox="0 0 24 24"><path d="M12 21c.1-3.2 0-5.8-1.4-9.2M6.6 8.8l-3.1-1.1m4.7-1.9L6.9 3M12 5.9l1.3-3m1.1 5.2 2.8-1.3M7.1 12.1l-2.3 2.1M15 11.7l1.4 1.4M18 20v-2.5m2.2-.8 1.5 1.4m-1.4-4.4 1-1.1"/><circle cx="10.3" cy="9.1" r=".7"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m2.8-9q6 6 0 12"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.6A9.3 9.3 0 0 1 9.5 3.2 9 9 0 1 0 20.9 14.6ZM16.9 3.5v5M14.4 6h5M20 10h2"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="clean" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M3 17l5.6-6 4.4 4.5 2.7-3L21 17"/><circle cx="15" cy="8" r="1.5"/></symbol>
+  <symbol id="dock" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2 10h20m-14 0v9"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l.65 2.65 1.74.98 2.6-.76 2 3.46-1.97 1.91v3.52l1.97 1.91-2 3.46-2.6-.76-1.74.98L14 22h-4l-.65-2.65-1.74-.98-2.6.76-2-3.46 1.97-1.91v-3.52L3 8.33l2-3.46 2.6.76 1.74-.98z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="adaptive" viewBox="0 0 24 24"><path d="m10 3 2.2 6.7L19 12l-6.8 2.3L10 21l-2.2-6.7L1 12l6.8-2.3zM19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C-1 6 12 7.4 20.6 2.8c.9 13.1-3.5 19.4-15.1 15.7ZM3 22c3-5 6.8-8 12-11.5"/></symbol>
+  <symbol id="sailboat" viewBox="0 0 24 24"><path d="M12 2v13H3zM15 6v9h6zM2 18h20l-4 3H6z"/></symbol>
+  <symbol id="crystal" viewBox="0 0 24 24"><path d="M2 9l5-6h10l5 6-10 12zM2 9h20M12 3 8 9l4 12 4-12z"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-1 4 0m-4 4q2-1 4 0m6-4q2-1 4 0m-4 4q2-1 4 0"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3M12 3v1m0 16v1M3 12h1m16 0h1"/></symbol>
+  <symbol id="scope" viewBox="0 0 24 24"><path d="m3 11 14-7 3 6-15 5zM16 3l4 8M5 13l-3 1m10-1-5 8m5-8 5 8m-5-8v7M5 3v4M3 5h4"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 11a4 4 0 0 1 4-4"/></symbol>
+  <symbol id="draft" viewBox="0 0 24 24"><path d="m10 8-6 13m10-13 6 13M12 2v2M4 13q8 6 16 0"/><circle cx="12" cy="6.5" r="2.6"/></symbol>
+  <symbol id="signal" viewBox="0 0 24 24"><path d="M5 4a11 11 0 0 0 0 16M8 7a7 7 0 0 0 0 10M19 4a11 11 0 0 1 0 16m-3-13a7 7 0 0 1 0 10"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="3"/><path d="M12 17v3m-4 0h8M8 9v1m8-1v1m-6 3q2 2 4 0"/></symbol>
+  <symbol id="exitDoor" viewBox="0 0 24 24"><path d="M11 4H4v16h7m-2-8h12m-4-4 4 4-4 4"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="m4 5 10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="cinema" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16m12-16v16M2 9h4m-4 6h4m12-6h4m-4 6h4M6 12h12"/></symbol>
+  <symbol id="lantern" viewBox="0 0 72 72">
+    <g fill="none" stroke="#ffdb84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="36" cy="36" r="29" stroke-dasharray="1 5" opacity=".55"/>
+      <path d="M23 59h26M27 59l4-26h10l4 26m-16-9 14-7m-13 0 12-6M25 33h22m-18 0V22h14v11M26 22l10-7 10 7zM36 15v-4"/>
+      <path d="M7 24l19 3-19 3m58-6-19 3 19 3" opacity=".68"/>
+      <path d="M34 26h4v4h-4z" fill="#ffdb84"/>
+    </g>
+  </symbol>
+</svg>
+<canvas aria-label="海滨小镇三维场景。拖动旋转，滚轮缩放，点黄色邮车查看信件。" tabindex="0"></canvas>
+<header>
+  <div class="identity">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#badge"/></svg>
+    <div><small>ORCA  TOWN</small><h1>海滨小镇</h1></div>
+  </div>
+  <div class="tools">
+    <button type="button" id="time" aria-label="切换光照" aria-pressed="false" title="切换光照 · L"><svg><use href="#moon"/></svg><span>黄昏</span></button>
+    <button type="button" id="salute" title="海湾焰火 · F" aria-label="海湾焰火" aria-pressed="false" disabled><svg><use href="#flare"/></svg><span>焰火</span></button>
+    <button type="button" id="score" title="开启焰火原声 · M" aria-keyshortcuts="M" aria-label="焰火原声" aria-pressed="false" disabled><svg><use href="#muted"/></svg></button>
+    <button type="button" id="effects" title="关闭物件音效 · M" aria-keyshortcuts="M" aria-label="物件音效" aria-pressed="true"><svg><use href="#sound"/></svg></button>
+    <button type="button" id="photo" title="隐藏界面 · H" aria-label="隐藏界面"><svg><use href="#clean"/></svg></button>
+    <button type="button" id="settings" title="画面与性能设置 · 逗号键" aria-label="画面与性能设置" aria-keyshortcuts="," aria-haspopup="dialog" aria-controls="graphics"><svg><use href="#gear"/></svg><span>设置</span></button>
+  </div>
+  <button id="journey" title="拜访七位居民 · J" aria-haspopup="dialog" aria-controls="visits" aria-keyshortcuts="J" disabled><svg><use href="#book"/></svg>拜访居民<span id="visitCount">0/7</span></button>
+  <div id="fpsHud" hidden><svg aria-hidden="true"><use href="#pulse"/></svg><span></span></div>
+  </div>
+  <section class="mailbox">
+    <div class="switch"><button id="demo" aria-pressed="true">模拟演示</button><button id="local" aria-pressed="false">本机收件</button></div>
+    <div class="actions"><button id="send" class="primary"><svg><use href="#mail"/></svg><span>模拟送信</span><svg><use href="#arrow"/></svg></button>
+    <button id="history" hidden>查看历史</button></div>
+    <p id="status" role="status"></p>
+  </section>
+</header>
+<div id="loading">正在装配海滨小镇…</div>
+<dialog id="graphics" aria-labelledby="graphicsTitle">
+  <div class="head">
+    <h2 id="graphicsTitle">画面与性能</h2>
+    <button type="button" id="closeGraphics" aria-label="关闭设置"><svg><use href="#cross"/></svg></button>
+  </div>
+  <fieldset class="pictureModes" aria-describedby="pictureTip">
+    <legend>选择画质</legend>
+    <label><input type="radio" name="quality" value="auto" checked><svg><use href="#adaptive"/></svg>自动</label>
+    <label><input type="radio" name="quality" value="eco"><svg><use href="#leaf"/></svg>省电</label>
+    <label><input type="radio" name="quality" value="balanced"><svg><use href="#sailboat"/></svg>均衡</label>
+    <label><input type="radio" name="quality" value="original"><svg><use href="#crystal"/></svg>原画</label>
+      <label class="cinemaMode"><input type="radio" name="quality" value="cinema"><svg><use href="#cinema"/></svg>4K 电影<span>精细材质 · 电影光影</span></label>
+  </fieldset>
+  <p id="pictureTip"></p>
+  <div class="renderStats">
+    <div><span>实测帧率</span><strong id="liveFps">—</strong> 帧/秒</div>
+    <div><span>渲染分辨率</span><strong id="livePixels">—</strong></div>
+    <div class="liveLevel"><svg aria-hidden="true"><use href="#pulse"/></svg><span id="liveLevel">装配中</span></div>
+  </div>
+  <button type="button" id="saveStill" hidden><svg><use href="#focus"/></svg>保存无界面剧照 <kbd>K</kbd></button>
+  <div class="settingRow">
+    <label for="frameCap">帧率上限</label>
+    <select id="frameCap">
+      <option value="0">随画质</option>
+      <option value="24">24 帧/秒</option>
+      <option value="30">30 帧/秒</option>
+      <option value="60">60 帧/秒</option>
+    </select>
+  </div>
+  <label class="settingRow"><span>闲置省电<small>停下 8 秒后降至 12 帧/秒，操作即恢复</small></span><input id="idleSaver" type="checkbox" role="switch" checked></label>
+  <details id="fineTune">
+    <summary>更多设置<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <div class="qualityScale">
+      <label for="renderScale">清晰度上限</label><output for="renderScale" id="scaleValue">100%</output>
+      <input id="renderScale" type="range" min="50" max="100" step="5" value="100" aria-describedby="scaleHelp">
+      <small id="scaleHelp">按所选画质缩放 3D 画面，不影响文字和按钮。</small>
+    </div>
+    <label class="settingRow">场景阴影<input id="castShadows" type="checkbox" role="switch" checked></label>
+    <label class="settingRow">显示实时帧率<input id="showFps" type="checkbox" role="switch"></label>
+  </details>
+  <div class="graphicsEnd">
+    <button type="button" id="defaults"><svg><use href="#rewind"/></svg>恢复默认</button>
+    <span id="saveNotice" role="status">设置自动保存</span>
+    <button type="button" id="applyGraphics">完成</button>
+  </div>
+</dialog>
+<footer>
+  <div class="tips">拖动旋转　滚轮缩放　点车看信</div>
+  <nav aria-label="取景">
+    <button data-shot="home" aria-pressed="true" title="复位"><svg><use href="#focus"/></svg>全景</button>
+    <button data-shot="hall"><svg><use href="#home"/></svg>市政厅</button>
+    <button data-shot="steward"><svg><use href="#person"/></svg>管家</button>
+    <button data-shot="post"><svg><use href="#car"/></svg>邮车</button>
+    <button id="places" aria-expanded="false" aria-controls="directory"><svg><use href="#map"/></svg><span>逛小镇</span></button>
+    <button id="walkIn" class="walk-action" title="第一人称步行 · P" aria-keyshortcuts="P" disabled><svg><use href="#foot"/></svg>第一人称</button>
+  </nav>
+  <div class="zoom"><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">+</button></div>
+</footer>
+<section id="directory" role="dialog" aria-label="小镇导览" hidden>
+  <div class="head"><div><small>ORCA TOWN</small><h2>小镇导览</h2></div>
+    <div class="row-actions">
+      <button id="playTour"><svg><use href="#play"/></svg>自动游览</button>
+      <button id="dismiss" title="收起导览" aria-label="收起导览"><svg><use href="#cross"/></svg></button>
+    </div>
+  </div>
+  <div id="inhabitants"></div>
+  <div id="extra"></div>
+</section>
+<button id="tourStop" hidden><svg><use href="#stop"/></svg><span>结束游览</span></button>
+<button id="restore" title="显示界面 · H" aria-label="显示界面" hidden><svg><use href="#dock"/></svg></button>
+<section id="explore" aria-label="步行模式" hidden>
+  <div class="walk-head">
+    <button id="idCard" aria-label="查看造梦建筑师形象与印章" title="查看角色 · C">
+      <span class="identicon"><img src="./designer.jpg" alt=""></span>
+      <span><small id="quarter">海滨大道</small><strong>造梦建筑师</strong></span>
+      <svg class="chev"><use href="#chevron"/></svg>
+    </button>
+  </div>
+  <div id="bearings">
+    <button id="atlas" title="街区印章 · 查看角色" aria-label="小镇地图与印章">
+      <svg id="chart" viewBox="-29 -12 58 37" aria-hidden="true">
+        <rect x="-26" y="-9.43" width="52" height="32" rx=".85" fill="#f3e3c4" stroke="#c3945f" stroke-width=".55"/>
+        <path d="M-25 20.27H25" stroke="#c9bfa9" stroke-width="2.55"/>
+        <path d="M-13 5 Q-13 8 -10.7 10.9 L-5.3 15.9 Q-3.6 17.31 -1 17.31H11.8" stroke="#ad9877" stroke-width=".38" fill="none"/>
+        <circle cx="0" cy="10.96" r="4.1" fill="#fdf4dd" stroke="#c4a372" stroke-width=".36"/>
+        <circle cx="0" cy="10.96" r="2.8" fill="#27b7c3" stroke="#fff" stroke-width=".48"/>
+        <circle cx="0" cy="10.96" r=".89" fill="#fef5de"/>
+        <rect x="-11.1" y="12.29" width="6.2" height="2.2" rx="1" fill="#0f7265" transform="rotate(43 -8 13.38)"/>
+        <rect id="mapVan" y="19.42" width="3.45" height="1.68" rx=".4" fill="#ffb017" stroke="#a76d19" stroke-width=".21"/>
+        <g id="lots"></g>
+        <g id="you"><path d="M0 0 -4.9 -6.6 Q0 -9 4.9 -6.6Z" fill="#e44822" fill-opacity=".21"/>
+          <path d="M0 -2.62 1.91 1.86 0 1.12 -1.91 1.86Z" stroke="white" stroke-linejoin="round" stroke-width=".7" fill="#f34829"/></g>
+      </svg>
+      <span id="progress"><svg><use href="#star"/></svg>街区印章 <b>0 / 7</b></span>
+    </button>
+    <button id="leave" title="返回全景 · P" aria-label="退出步行，返回全景"><svg><use href="#focus"/></svg>返回全景</button>
+  </div>
+  <i id="reticle" aria-hidden="true"></i>
+  <div id="hintBox">
+    <div id="speech" hidden role="status"><b></b><p></p><button id="invite" hidden></button></div>
+    <button id="meet" hidden><kbd>E</kbd><span></span></button>
+    <button id="roomAction" hidden><kbd>E</kbd><span></span></button>
+  </div>
+  <div id="walkControls">
+    <div class="steps-help"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 跑</span><span><kbd>空格</kbd> 跳</span><span class="mouse-tip">拖动环顾</span></div>
+    <button id="grabMouse" title="切换鼠标锁定 · G"><svg><use href="#aim"/></svg><span>锁定鼠标</span></button>
+    <button type="button" id="loupe" title="放大查看 · Z" aria-label="放大查看" aria-keyshortcuts="Z" aria-pressed="false"><svg><use href="#search"/></svg><span>放大</span></button>
+    <button id="viewMode" title="切换第一和第三人称 · V"><kbd>V</kbd><span>第三人称</span></button>
+    <button id="rescue" aria-label="回到海堤起点" title="回到海堤起点 · R"><svg><use href="#rewind"/></svg></button>
+  </div>
+  <div id="pad" role="group" aria-label="移动摇杆"><i></i><span>移动</span></div>
+  <button id="jump" aria-label="跳跃"><svg><use href="#up"/></svg>跳</button>
+  <p id="touchHelp">左侧摇杆走动，滑动街景环顾</p>
+</section>
+<dialog id="visits" aria-labelledby="visitTitle">
+  <div class="head"><div><small>ORCA TOWN　/　居民手册</small><h2 id="visitTitle">第八盏灯</h2></div>
+    <button id="closeVisits" aria-label="合上居民手册"><svg><use href="#cross"/></svg></button>
+  </div>
+  <p id="visitHelp">选一栋房子，自由参观。走近主人按 E 交谈，或点房间里的物件看看。</p>
+  <div id="visitList"></div>
+  <div class="journalBottom"><span id="memoryCount"></span><button id="journalVoice" aria-pressed="true"><svg><use href="#sound"/></svg><span>普通话配音</span></button></div>
+  <button id="finale" hidden><svg><use href="#lantern"/></svg><span><small>08　海湾终章</small><b>点亮第八盏灯</b><span></span></span></button>
+</dialog>
+<div id="threshold" hidden>
+  <div role="status"><svg><use href="#book"/></svg><strong></strong><span></span></div>
+  <button id="returnOutside">回到街上</button>
+</div>
+<section id="indoors" hidden aria-label="室内探索">
+  <button class="indoorLabel" title="打开居民手册 · J" aria-haspopup="dialog" aria-controls="visits"><svg><use href="#clock"/></svg><span><small></small><b></b></span><svg class="next"><use href="#chevron"/></svg></button>
+  <div class="indoorButtons">
+    <button id="restartStory" title="和主人交谈 · T"><svg><use href="#person"/></svg><span>和主人交谈</span></button>
+    <button id="discover" title="显示可查看的位置 · Q" aria-pressed="false"><svg><use href="#search"/></svg><span>探索 0/4</span></button>
+    <button id="returnStreet" title="返回街道 · Esc"><svg><use href="#exitDoor"/></svg>返回街道</button>
+  </div>
+  <div id="landmarks" hidden></div>
+  <div id="memory" role="status" hidden><b></b><p></p></div>
+</section>
+<section id="story" hidden aria-label="居民故事" tabindex="-1">
+  <div class="sceneTop"><div><small></small><b></b></div>
+    <div class="sceneTools">
+      <button id="storyVoice" aria-label="人物配音" aria-pressed="true" title="人物配音 · M"><svg><use href="#sound"/></svg></button>
+      <button id="pauseStory" aria-label="暂停" title="暂停 · 空格"><svg><use href="#pause"/></svg></button>
+      <button id="skipStory" title="跳过故事，留在房间 · Esc"><svg><use href="#forward"/></svg>跳过</button>
+    </div>
+  </div>
+  <div id="lines">
+    <small id="voiceStatus" hidden></small>
+    <div id="speaker"></div>
+    <p id="subtitle" role="status"></p>
+    <div id="answers" role="group" aria-label="选择回应" hidden><button></button><button></button></div>
+    <button id="advance" title="下一句 · E"><span>下一句</span><svg><use href="#chevron"/></svg></button>
+  </div>
+  <div id="storyProgress" aria-hidden="true"><i></i></div>
+</section>
+<section id="profile" aria-label="造梦建筑师" hidden>
+  <div class="bio">
+    <small><svg><use href="#star"/></svg> ORCA TOWN　/　008</small>
+    <h2>造梦建筑师</h2>
+    <p>白天带着蓝图走街串巷，<br>夜里为整座海湾点燃焰火。</p>
+  </div>
+  <div class="collection"><div><b>街区印章</b><span id="count">0 / 7</span></div>
+    <div id="marks"></div><p id="task">走近居民，按 E 或点提示收集印章。</p>
+  </div>
+  <div id="portraitButtons">
+    <button id="spinLeft" aria-label="向左转身"><svg><use href="#chevron"/></svg></button>
+    <button id="resume"><svg><use href="#foot"/></svg>出发逛小镇</button>
+    <button id="spinRight" aria-label="向右转身"><svg><use href="#chevron"/></svg></button>
+  </div>
+  <button id="closeProfile" aria-label="收起角色卡"><svg><use href="#cross"/></svg></button>
+</section>
+<aside hidden aria-label="邮局" role="dialog">
+  <div class="head"><span id="stamp"></span><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <div id="content"></div>
+</aside>
+</body>
+</html>

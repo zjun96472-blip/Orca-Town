@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.testing/
+movies/*.mov
+*.dat
+*.exr
+*.blend*
+*.log
+*.pem
+.env*
+node_modules/

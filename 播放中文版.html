@@ -1,0 +1,71 @@
+<!doctype html>
+<html data-hdr-master lang="zh-Hans" data-open="gallery" data-film="movie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; media-src 'self' file: data:; base-uri 'none'">
+<title>一封请柬</title>
+<link rel="stylesheet" href="screen/assets/album.css">
+<link rel="icon" href="data:,">
+<script defer src="screen/assets/album.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="18.4" r="12.8" fill="#ff9281"/>
+      <g stroke="#ff9281" stroke-width="4.2" stroke-linecap="round" fill="none">
+        <path d="M15 22Q7 32 3 21M17 24Q11 38 6 32M20 26Q17 43 12 37M33 22Q41 32 45 21M31 24Q37 38 42 32M28 26Q31 43 36 37M23 26Q22 37 20 39M25 26Q26 37 28 39"/>
+      </g><g fill="#092335"><circle cx="19" cy="18" r="2"/><circle cx="29" cy="18" r="2"/></g>
+      <path d="M21 22q3 3 6 0" fill="none" stroke="#092335" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <h1>海滨小镇<small>ORCA TOWN</small></h1>
+  </div>
+  <nav aria-label="浏览模式">
+    <button data-mode="gallery">画廊</button>
+    <button data-mode="compare">同机位对照</button>
+    <button data-mode="movie">短片</button>
+  </nav>
+  <button id="expand" class="square" aria-label="放大画面" title="放大画面 · F">
+    <svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg>
+  </button>
+</header>
+<main>
+  <section id="screen" aria-label="放映窗口">
+    <figure id="view">
+      <img id="live" alt="实时 WebGL 画面" draggable="false" hidden>
+      <img id="offline" alt="Blender Cycles 渲染" draggable="false">
+      <div class="comparison" id="split"><span>↔</span></div>
+      <label class="comparison left" for="slider">Blender</label>
+      <label class="comparison right" for="slider">WebGL</label>
+      <input class="comparison" id="slider" type="range" min="0" max="100" value="50" aria-label="左侧 Blender 成片占比">
+      <video controls playsinline preload="metadata" id="movie" poster="screen/assets/celebration.jpg" hidden></video>
+    </figure>
+    <button id="shrink" aria-label="退出大图" class="square" title="退出 · Esc" hidden>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </section>
+  <div class="detail">
+    <div class="copy"><a id="print" target="_blank" rel="noopener" hidden><img alt="" width="38" height="57"></a><div class="row"><span id="number"></span><h2 id="name"></h2></div><p id="caption"></p></div>
+    <div class="links">
+      <div id="editions" role="group" aria-label="选择影片版本" hidden>
+        <button data-edition="zh" lang="zh-Hans">中文</button>
+        <button data-edition="en" lang="en">English</button>
+        <button data-edition="clean">纯画面</button>
+      </div>
+      <button id="subs" aria-label="字幕" aria-pressed="false" title="字幕" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M6 11h2m3 0h7M6 15h6m3 0h3"/></svg></button>
+      <a id="liveLink" target="_blank" rel="noopener" hidden>实机截图 ↗</a>
+      <a id="vision" target="_blank" rel="noopener" hidden></a>
+      <a id="full" target="_blank" rel="noopener">4K 原图 ↗</a>
+      <div id="turn">
+        <button id="back" aria-label="上一张" class="square"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="下一张" class="square"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div id="reel" role="group" aria-label="镜头目录"></div>
+  <div id="chapters" role="group" aria-label="影片章节" hidden></div>
+</footer>
+</body></html>
